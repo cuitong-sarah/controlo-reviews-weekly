@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Controlo 用户评论周报 | 2026-12-07 至 2026-12-13</title>
+  <style>
+    :root {
+      --ink: #17263d; --muted: #65768c; --line: #e3eaf2; --bg: #f3f6fa;
+      --green: #16836b; --green-soft: #eaf7f1; --red: #bd4945; --red-soft: #fff0ed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    button, input, select { font: inherit; }
+    button, a, select, input { touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #538eb7; outline-offset: 3px; }
+    main { max-width: 1260px; margin: auto; padding: 30px 28px 44px; }
+    h1 { font-size: 31px; line-height: 1.35; margin: 7px 0 11px; letter-spacing: -.5px; }
+    h2 { font-size: 19px; margin: 0; }
+    p { margin: 5px 0; }
+    .eyebrow { font-size: 11px; letter-spacing: 2px; font-weight: 700; color: var(--green); }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .top { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .actions { padding-top: 10px; text-align: right; flex-shrink: 0; max-width: 290px; }
+    .pill { display: inline-block; border: 1px solid var(--line); background: white; border-radius: 22px; padding: 4px 11px; font-size: 12px; }
+    .button { display: inline-block; color: white; background: var(--ink); border: 0; border-radius: 10px; padding: 11px 17px; font-weight: 650; text-decoration: none; }
+    .button.pending { background: #dce4ec; color: #53657b; cursor: not-allowed; }
+    .stage-note { font-size: 11px; margin-top: 8px; color: var(--muted); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 23px 0 17px; }
+    .metric { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 17px 19px; }
+    .metric .label { font-size: 12px; color: var(--muted); }
+    .metric strong { display: block; font-size: 34px; line-height: 1.4; margin: 3px 0; font-variant-numeric: tabular-nums; }
+    .metric.positive strong { color: var(--green); }
+    .metric.negative strong { color: var(--red); }
+    .metric .sub { font-size: 12px; color: var(--muted); }
+    .notice { border: 1px solid #e7d8b8; border-left: 4px solid #cfa75f; background: #fffaf0; border-radius: 10px; padding: 13px 16px; font-size: 12px; }
+    .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    .insight { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 15px 18px; }
+    .insight .overline { color: var(--muted); font-size: 11px; }
+    .insight strong { display: block; margin: 4px 0 6px; font-size: 17px; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: 16px; margin-top: 18px; overflow: hidden; }
+    .panel-heading { display: flex; justify-content: space-between; gap: 15px; align-items: center; padding: 19px 22px 14px; }
+    .group-badge { border-radius: 22px; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 650; padding: 5px 12px; white-space: nowrap; }
+    .negative .group-badge { background: var(--red-soft); color: var(--red); }
+    .table-scroll { overflow-x: auto; }
+    .table-hint { display: none; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead th { background: #f8fafc; color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap; }
+    tbody th { font-weight: 600; text-align: left; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .summary-table { min-width: 790px; }
+    .summary-table th:first-child { padding-left: 22px; width: 200px; }
+    .summary-table .numeric { width: 78px; }
+    .numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .total { font-size: 16px; font-weight: 700; }
+    .category-button { border: 0; padding: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; font-weight: 650; }
+    .category-button:hover { text-decoration: underline; }
+    .category-note { color: var(--muted); font-size: 12px; min-width: 215px; }
+    .share { min-width: 155px; font-variant-numeric: tabular-nums; }
+    .bar-track { display: block; height: 5px; border-radius: 5px; background: #edf2f7; margin-top: 7px; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; border-radius: 5px; background: var(--green); }
+    .negative .bar-fill { background: var(--red); }
+    .subtotal > * { background: #fbfcfe; font-size: 12px; font-weight: 650; }
+    .panel-foot { background: #fbfcfe; border-top: 1px solid var(--line); padding: 11px 22px; color: var(--muted); font-size: 11px; }
+    .charts { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+    .legend { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin: 0 4px 0 10px; }
+    .legend .good, .stack .good { background: #72bda4; }
+    .legend .bad, .stack .bad { background: #e8a29a; }
+    .trend { display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 20px 18px; gap: 8px; }
+    .day { display: flex; flex-direction: column; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .day strong { font-size: 13px; }
+    .day-negative { color: var(--red); font-size: 10px; }
+    .column-area { height: 118px; display: flex; align-items: flex-end; justify-content: center; margin: 5px 0 7px; }
+    .stack { width: 28px; display: flex; flex-direction: column; border-radius: 5px 5px 0 0; overflow: hidden; }
+    .star-distribution { padding: 2px 22px 12px; }
+    .star-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .star-item:last-child { border-bottom: 0; }
+    .star-item strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 22px 14px; align-items: end; }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; width: 100%; margin-bottom: 4px; }
+    .tab { border: 1px solid var(--line); background: white; border-radius: 8px; padding: 8px 12px; font-size: 12px; cursor: pointer; color: var(--ink); }
+    .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; }
+    .field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); }
+    .field select, .field input { border: 1px solid #d6e0ea; border-radius: 8px; padding: 9px 10px; color: var(--ink); background: white; font-size: 12px; max-width: 100%; }
+    .search-field { flex: 1; min-width: 215px; }
+    .checkbox { display: flex; gap: 5px; font-size: 12px; align-items: center; min-height: 39px; }
+    .reset { border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; background: white; color: var(--ink); font-size: 12px; cursor: pointer; }
+    .result-count { padding: 0 22px 12px; color: var(--muted); font-size: 12px; }
+    .details-table { min-width: 900px; table-layout: fixed; }
+    .details-table th:nth-child(1) { width: 125px; padding-left: 22px; }
+    .details-table th:nth-child(2) { width: 185px; }
+    .details-table th:nth-child(3) { width: 38%; }
+    .details-table td { font-size: 12px; }
+    .details-table td:first-child { padding-left: 22px; }
+    .review-meta { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+    .raw { white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; line-height: 1.75; }
+    .stars { color: #946414; font-weight: 700; margin-top: 4px; }
+    .tag { display: inline-block; margin: 6px 4px 0 0; background: #eef3f8; color: #52677d; border-radius: 4px; padding: 2px 6px; font-size: 10px; }
+    .flag { display: block; color: #8d5b11; font-size: 11px; margin-top: 5px; }
+    .gp-link { display: inline-flex; align-items: center; min-height: 32px; margin-top: 7px; color: #2665a1; font-size: 12px; text-decoration: underline; overflow-wrap: anywhere; }
+    .gp-link-status { display: block; color: var(--muted); font-size: 11px; margin-top: 7px; }
+    .gp-notice { margin-top: 16px; }
+    .translation-notice, .summary-notice, .security-notice { margin-top: 14px; }
+    .translation-report .category-note { color: var(--ink); font-size: 13px; line-height: 1.8; }
+    .translated-quotes { margin: 0; padding-left: 17px; }
+    .translated-quotes li { margin: 0 0 9px; }
+    .translated-quotes li > div { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .quote-source { display: block; color: var(--muted); font-size: 10px; }
+    .more-quotes summary { cursor: pointer; color: #2665a1; margin: 8px 0; }
+    .category-button.quote-all { color: #2665a1; font-size: 11px; text-decoration: underline; margin-top: 8px; }
+    .summary-points { margin: 0; padding-left: 17px; }
+    .summary-points li { margin: 0 0 2px; overflow-wrap: anywhere; }
+    .bug-review-heading { margin: 0 0 8px; font-size: 11px; color: var(--muted); }
+    .bug-reviews { margin: 0; padding-left: 19px; }
+    .bug-reviews li { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+    .bug-reviews li:last-child { margin-bottom: 0; padding-bottom: 0; border: 0; }
+    .bug-review-text { white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+    .bug-review-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: 10px; }
+    .review-detail-link { display: inline-flex; align-items: center; min-height: 28px; color: #2665a1; font-size: 11px; text-decoration: underline; }
+    .compact-summary .summary-table th, .compact-summary .summary-table td { padding-top: 8px; padding-bottom: 8px; }
+    .compact-summary .category-note { color: var(--ink); font-size: 13px; line-height: 1.55; }
+    .compact-summary .category-button.quote-all { margin-top: 3px; }
+    .empty-text { color: var(--muted); font-style: italic; }
+    .pagination { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding: 15px 22px; color: var(--muted); font-size: 12px; }
+    .page-buttons { display: flex; gap: 8px; align-items: center; }
+    .page-buttons button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); cursor: pointer; }
+    .page-buttons button:disabled { color: #91a0b0; cursor: default; }
+    .page-buttons select { border: 1px solid var(--line); border-radius: 7px; background: white; padding: 7px; }
+    .method { padding: 18px 22px; font-size: 12px; }
+    .method summary { cursor: pointer; font-size: 14px; font-weight: 650; }
+    .method ul { color: var(--muted); padding-left: 19px; line-height: 1.9; }
+    .footer { margin: 18px 2px 0; color: var(--muted); font-size: 11px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .error-banner { margin: 14px 22px; padding: 12px; background: var(--red-soft); color: var(--red); border: 1px solid #e8bbb4; border-radius: 8px; }
+    @media (max-width: 950px) {
+      main { padding: 23px 16px 35px; }
+      .top { flex-direction: column; gap: 5px; }
+      .actions { padding-top: 0; text-align: left; max-width: none; }
+      .metrics { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .metric { padding: 14px 16px; }
+      .metric strong { font-size: 30px; }
+      .charts { grid-template-columns: 1fr; gap: 0; }
+      .insights { grid-template-columns: 1fr; gap: 9px; }
+      .panel-heading { padding: 17px 16px 12px; }
+      .panel-foot { padding: 11px 16px; }
+      .filters { padding: 0 16px 14px; }
+      .result-count { padding: 0 16px 12px; }
+      .pagination { padding: 13px 16px; }
+    }
+    @media (max-width: 600px) {
+      main { padding: 19px 12px 28px; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 17px; }
+      .metric { padding: 12px 13px; }
+      .metric strong { font-size: 29px; }
+      .panel-heading { align-items: flex-start; flex-wrap: wrap; }
+      .summary-table { min-width: 605px; }
+      .table-hint { display: block; margin: 0; padding: 0 16px 10px; color: var(--muted); font-size: 11px; }
+      .summary-table .category-note, .summary-table thead th:last-child, .summary-table .subtotal td:last-child { display: none; }
+      .summary-table th:first-child { width: 160px; padding-left: 16px; }
+      .summary-table th, .summary-table td { padding: 11px 10px; }
+      .summary-table tbody th { position: sticky; left: 0; background: white; z-index: 1; box-shadow: 1px 0 var(--line); }
+      .summary-table thead th:first-child { position: sticky; left: 0; background: #f8fafc; z-index: 2; box-shadow: 1px 0 var(--line); }
+      .summary-table .subtotal th { background: #fbfcfe; }
+      .table-scroll { scrollbar-width: thin; }
+      .field { width: calc(50% - 5px); min-width: 0; }
+      .field select { width: 100%; }
+      .search-field { width: 100%; flex: auto; }
+      .trend { padding: 5px 12px 17px; gap: 3px; }
+      .stack { width: 23px; }
+      .details-table, .details-table tbody, .details-table tr, .details-table td { display: block; min-width: 0; width: 100%; }
+      .details-table thead { display: none; }
+      .details-table tbody tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+      .details-table tbody tr:last-child { border-bottom: 0; }
+      .details-table td, .details-table td:first-child { padding: 0; border: 0; }
+      .details-table td + td { margin-top: 10px; }
+      .details-table td::before { content: attr(data-label); display: block; font-weight: 650; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+      .details-table td:first-child::before { display: none; }
+      .method { padding: 16px; }
+      :is(.translation-report, .compact-summary) .table-hint { display: none; }
+      :is(.translation-report, .compact-summary) .summary-table { min-width: 0; table-layout: fixed; }
+      :is(.translation-report, .compact-summary) .summary-table thead { display: none; }
+      :is(.translation-report, .compact-summary) .summary-table tbody { display: block; }
+      :is(.translation-report, .compact-summary) .summary-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px 10px; padding: 15px 16px; border-bottom: 1px solid var(--line); }
+      :is(.translation-report, .compact-summary) .summary-table tbody th { grid-column: 1 / -1; position: static; box-shadow: none; width: auto; padding: 0 0 8px; border: 0; }
+      :is(.translation-report, .compact-summary) .summary-table tbody td { display: block; width: auto; min-width: 0; padding: 0; border: 0; text-align: left; white-space: normal; }
+      :is(.translation-report, .compact-summary) .summary-table td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 10px; font-weight: 400; }
+      :is(.translation-report, .compact-summary) .summary-table .share { grid-column: 1 / -1; margin: 4px 0; }
+      :is(.translation-report, .compact-summary) .summary-table .category-note { grid-column: 1 / -1; margin-top: 8px; }
+      :is(.translation-report, .compact-summary) .summary-table .subtotal { background: #fbfcfe; }
+      :is(.translation-report, .compact-summary) .summary-table .subtotal td:last-child { display: block; grid-column: 1 / -1; font-weight: 400; }
+    }
+    @media print {
+      body { background: white; }
+      main { padding: 0; max-width: none; }
+      .actions, .details-panel { display: none; }
+      .panel, .metric { break-inside: avoid; }
+      .summary-table { min-width: 0; font-size: 11px; }
+      .charts { grid-template-columns: 1.5fr 1fr; }
+    }
+  </style>
+</head>
+<body class="compact-summary">
+<main>
+  <header class="top">
+    <div>
+      <div class="eyebrow">CONTROLO / VOICE OF USERS</div>
+      <h1>Controlo 用户评论周报</h1>
+      <p class="muted">2026-12-07 — 2026-12-13 <span class="pill">页面评价更新时间</span></p>
+      <p class="muted small">Google Play Console 页面评论版 · 浏览器观察时区 Asia/Shanghai · 所选7个自然日期均已结束；仅覆盖本次读取的文字/表情评论，不是完整评分总量。</p>
+    </div>
+    <div class="actions"><a class="button" id="download-excel" href="./controlo_reviews_2026-12-07_2026-12-13.xlsx" download>下载 Excel</a><p class="stage-note">完整 Excel 与看板来自同一份脱敏数据；页面筛选不会改变下载内容。</p></div>
+  </header>
+  <p class="muted small" role="note">脱敏共享版，无后台评论链接或用户联系方式。 搜索和筛选仅在当前浏览器中运行，不修改共享数据。</p>
+  
+  <section class="metrics" aria-label="本周关键数据">
+    <article class="metric"><div class="label">本次页面评论（有内容）</div><strong id="metric-total">10</strong><div class="sub">本次评论平均 5.00 / 5 星 · 纯星未采集</div></article>
+    <article class="metric positive"><div class="label">4–5 星 · 好评</div><strong>10</strong><div class="sub">占本次读取 100.0% · 有内容 10 条</div></article>
+    <article class="metric negative"><div class="label">1–3 星 · 差评</div><strong>0</strong><div class="sub">占本次读取 0.0% · 有内容 0 条</div></article>
+    <article class="metric"><div class="label">有内容的评论</div><strong>10</strong><div class="sub">全部含文字/表情；不是完整评分总量</div></article>
+  </section>
+  <aside class="notice"><strong>本期统计口径：</strong>这是Controlo: OS Glassify Panels的Google Play Console页面评论版，仅覆盖本次读取的10条文字/表情评价，不包含纯星评分，不是完整评分总量。按页面显示的评价更新时间筛选2026-12-07至2026-12-13，浏览器观察时区为Asia/Shanghai。这7个日期均已结束；12/13页面评论读取数为0，不标为不完整日。好评占比分母为10，差评为0；无差评组的组内占比不适用，不补写100%。不是上周CSV首次提交时间口径，不虚构UTC首次提交时间；未采集纯星不等于该周期没有纯星，不做同口径周环比。<br><strong>分类占比分母仅为本次读取的好评 10 条 / 差评 0 条，均有文字或表情。</strong>分母为0的评分组没有本次评论，组内占比不适用。每条仅一个主类；0 条隐去原文仍算有内容。</aside>
+  <section class="insights" aria-label="评论阅读重点">
+    <article class="insight"><div class="overline">广告反馈 · 补充标签口径</div><strong>0 条广告相关表述</strong><p class="muted small">低星 0 条（广告主类 0 条），高星 0 条，其中 0 条需关注。也包含无广告认可或可能有广告等非投诉表述；标签不与主类相加。</p></article>
+    <article class="insight"><div class="overline">高星不等于没有问题</div><strong>0 条高星需关注</strong><p class="muted small">问题、建议或歧义表达仍留在 4–5 星好评组，可在明细单独查看。观看视频但未明确广告的反馈另标待核实。</p></article>
+    <article class="insight"><div class="overline">AI 归类与隐私提示</div><strong>1 条歧义待复核</strong><p class="muted small">9 组标准化文本经 AI 语义归类，并非人工标注。0 条原文未公开；两个标记可交叉，不合计。</p></article>
+  </section>
+  <aside class="notice summary-notice"><strong>评论总结怎么读：</strong>分类表一般每类列1–2条具体要点，方便截图；要点为归纳，不是逐字引述。Bug 主类差评少于20条时逐条列出，不合并相同反馈；点击每条链接查看对应明细。现有脱敏原文与逐条中文归纳保留在下方明细，原文未公开及待复核标记不变。可点击“查看评论明细”筛选。</aside><aside class="notice translation-notice"><strong>原文与中文说明：</strong>中文为基于original的逐条忠实归纳/译文，不照抄Console误译，不杜撰具体故障。括号中的编辑说明及〔〕内的歧义、隐私和核实说明不是用户原话。语言栏仅保留Console源语言检测；0条页面未显示，不以设备语言代替。</aside>
+  <section class="panel positive" id="positive-summary"><div class="panel-heading"><div><h2>Controlo 好评分类</h2><p class="muted small">2026-12-07—2026-12-13 · 本次读取 10 条 · 有内容 10 条 · 纯星未采集</p></div><span class="group-badge">4–5 星</span></div><p class="table-hint">左右滑动表格，查看纯星评分和本组总数占比。</p><div class="table-scroll"><table class="summary-table"><caption class="sr-only">好评分类按总条数降序排列，占比分母为本组已读取的有内容评论，不含未采集的纯星评分</caption><thead><tr><th scope="col">分类</th><th scope="col" class="numeric">总条数</th><th scope="col" class="numeric">有内容</th><th scope="col" class="numeric">纯星（未采集）</th><th scope="col">占好评总数</th><th scope="col">评论总结</th></tr></thead><tbody><tr data-summary-category="P_OTHER"><th scope="row"><button type="button" class="category-button" data-category="P_OTHER" data-group="positive">其他</button></th><td data-label="总条数" class="numeric total">10</td><td data-label="有内容" class="numeric">10</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占好评总数" class="share">100.0%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>10条均为整体称赞或简短寄语，如“非常好”“最好的应用”“很喜欢”，未指明具体功能或内容。</li><li>1条“向着更好”语义待复核；相同短评逐条保留。另1条源语言检测疑似不准，按原文归纳。</li></ul><button type="button" class="category-button quote-all" data-category="P_OTHER" data-group="positive" data-content="text">查看评论明细</button></td></tr><tr data-summary-category="P_FUNC"><th scope="row"><button type="button" class="category-button" data-category="P_FUNC" data-group="positive">功能</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占好评总数" class="share">0.0%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本期页面评论未出现明确的功能体验或需求反馈，保留零条分类。</li></ul></td></tr><tr data-summary-category="P_CONTENT"><th scope="row"><button type="button" class="category-button" data-category="P_CONTENT" data-group="positive">内容</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占好评总数" class="share">0.0%<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本期页面评论未出现明确的外观、主题或素材反馈，保留零条分类。</li></ul></td></tr><tr class="subtotal"><th scope="row">本组小计</th><td data-label="总条数" class="numeric">10</td><td data-label="有内容" class="numeric">10</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占好评总数" class="share">100.0%</td><td>本次仅有内容；纯星未采集</td></tr></tbody></table></div><div class="panel-foot">占比分母：本次读取的 10 条好评（均有内容，不含纯星）；分子：该类别已读取总条数。纯星未采集，不代表周期纯星为0。分类按总条数降序，同数保留原类别顺序。点击分类可筛选明细。</div></section>
+<aside class="notice security-notice"><strong>安全反馈需区分：</strong>安全类用户反馈 0 条；明确 Play 扫描 / 自动卸载反馈 0 条。本期10条页面评论未提及病毒、Google Play扫描或自动卸载，安全主类和明确Play扫描/自动卸载反馈均为0，仍完整保留安全类名称。这只是本次页面评论范围，不证明应用没有安全问题或已经通过安全验证。不宣称发现病毒、复现漏洞或证实安全因果关系。</aside>
+  <section class="panel negative" id="negative-summary"><div class="panel-heading"><div><h2>Controlo 差评分类</h2><p class="muted small">2026-12-07—2026-12-13 · 本次读取 0 条 · 有内容 0 条 · 纯星未采集</p></div><span class="group-badge">1–3 星</span></div><p class="table-hint">左右滑动表格，查看纯星评分和本组总数占比。</p><div class="table-scroll"><table class="summary-table"><caption class="sr-only">差评分类按总条数降序排列，占比分母为本组已读取的有内容评论，不含未采集的纯星评分</caption><thead><tr><th scope="col">分类</th><th scope="col" class="numeric">总条数</th><th scope="col" class="numeric">有内容</th><th scope="col" class="numeric">纯星（未采集）</th><th scope="col">占差评总数</th><th scope="col">评论总结</th></tr></thead><tbody><tr data-summary-category="N_AD"><th scope="row"><button type="button" class="category-button" data-category="N_AD" data-group="negative">广告相关</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本次未读取到此类1–3星文字/表情评论，保留零条分类。</li></ul></td></tr><tr data-summary-category="N_FUNC"><th scope="row"><button type="button" class="category-button" data-category="N_FUNC" data-group="negative">功能需求</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本次未读取到此类1–3星文字/表情评论，保留零条分类。</li></ul></td></tr><tr data-summary-category="N_CONTENT"><th scope="row"><button type="button" class="category-button" data-category="N_CONTENT" data-group="negative">内容需求</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本次未读取到此类1–3星文字/表情评论，保留零条分类。</li></ul></td></tr><tr data-summary-category="N_BUG"><th scope="row"><button type="button" class="category-button" data-category="N_BUG" data-group="negative">Bug</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note">本周无 Bug 主类差评。</td></tr><tr data-summary-category="N_USAGE"><th scope="row"><button type="button" class="category-button" data-category="N_USAGE" data-group="negative">用户使用问题</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本次未读取到此类1–3星文字/表情评论，保留零条分类。</li></ul></td></tr><tr data-summary-category="N_LOW_PRAISE"><th scope="row"><button type="button" class="category-button" data-category="N_LOW_PRAISE" data-group="negative">好评低分</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本次未读取到此类1–3星文字/表情评论，保留零条分类。</li></ul></td></tr><tr data-summary-category="N_OTHER"><th scope="row"><button type="button" class="category-button" data-category="N_OTHER" data-group="negative">其他</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本次未读取到此类1–3星文字/表情评论，保留零条分类。</li></ul></td></tr><tr data-summary-category="N_SECURITY"><th scope="row"><button type="button" class="category-button" data-category="N_SECURITY" data-group="negative">Google Play扫描自动卸载/病毒问题</button></th><td data-label="总条数" class="numeric total">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用<span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span></td><td data-label="评论总结 · 要点" class="category-note"><ul class="summary-points"><li>本期未读取到安全类差评，不代表应用安全已验证。</li></ul></td></tr><tr class="subtotal"><th scope="row">本组小计</th><td data-label="总条数" class="numeric">0</td><td data-label="有内容" class="numeric">0</td><td data-label="纯星（未采集）" class="numeric">0</td><td data-label="占差评总数" class="share">不适用</td><td>本次仅有内容；纯星未采集</td></tr></tbody></table></div><div class="panel-foot">占比分母：本次读取的 0 条差评（均有内容，不含纯星）；分子：该类别已读取总条数。纯星未采集，不代表周期纯星为0。本组无本次评论，分母为0，组内占比不适用。分类按总条数降序，同数保留原类别顺序。点击分类可筛选明细。</div></section>
+  <div class="charts">
+    <section class="panel" aria-label="每日已读取评论量">
+      <div class="panel-heading"><h2>每日已读取评论量</h2><span class="legend"><i class="good"></i>好评<i class="bad"></i>差评</span></div>
+      <div class="trend"><div class="day" aria-label="2026-12-07 全部 1，好评 1，差评 0"><strong>1</strong><div class="column-area" aria-hidden="true"><div class="stack" style="height:36.67px"><div class="bad" style="height:0.0000%"></div><div class="good" style="height:100.0000%"></div></div></div><span class="muted">12-07</span><span class="day-negative">差评 0</span></div><div class="day" aria-label="2026-12-08 全部 1，好评 1，差评 0"><strong>1</strong><div class="column-area" aria-hidden="true"><div class="stack" style="height:36.67px"><div class="bad" style="height:0.0000%"></div><div class="good" style="height:100.0000%"></div></div></div><span class="muted">12-08</span><span class="day-negative">差评 0</span></div><div class="day" aria-label="2026-12-09 全部 1，好评 1，差评 0"><strong>1</strong><div class="column-area" aria-hidden="true"><div class="stack" style="height:36.67px"><div class="bad" style="height:0.0000%"></div><div class="good" style="height:100.0000%"></div></div></div><span class="muted">12-09</span><span class="day-negative">差评 0</span></div><div class="day" aria-label="2026-12-10 全部 1，好评 1，差评 0"><strong>1</strong><div class="column-area" aria-hidden="true"><div class="stack" style="height:36.67px"><div class="bad" style="height:0.0000%"></div><div class="good" style="height:100.0000%"></div></div></div><span class="muted">12-10</span><span class="day-negative">差评 0</span></div><div class="day" aria-label="2026-12-11 全部 3，好评 3，差评 0"><strong>3</strong><div class="column-area" aria-hidden="true"><div class="stack" style="height:110.00px"><div class="bad" style="height:0.0000%"></div><div class="good" style="height:100.0000%"></div></div></div><span class="muted">12-11</span><span class="day-negative">差评 0</span></div><div class="day" aria-label="2026-12-12 全部 3，好评 3，差评 0"><strong>3</strong><div class="column-area" aria-hidden="true"><div class="stack" style="height:110.00px"><div class="bad" style="height:0.0000%"></div><div class="good" style="height:100.0000%"></div></div></div><span class="muted">12-12</span><span class="day-negative">差评 0</span></div><div class="day" aria-label="2026-12-13 全部 0，好评 0，差评 0"><strong>0</strong><div class="column-area" aria-hidden="true"><div class="stack" style="height:0.00px"><div class="bad" style="height:0.0000%"></div><div class="good" style="height:100.0000%"></div></div></div><span class="muted">12-13</span><span class="day-negative">差评 0</span></div></div>
+      <div class="panel-foot">按页面显示的评价更新时间分日。所选7个自然日期均已结束；仅覆盖本次读取的文字/表情评论，不是完整评分总量。纯星未采集，不能与上周首次提交口径做周环比。</div>
+    </section>
+    <section class="panel" aria-label="星级分布">
+      <div class="panel-heading"><h2>星级分布</h2><span class="muted small">仅本次读取的文字/表情评价</span></div>
+      <div class="star-distribution"><div class="star-item"><span>1 星</span><strong>0</strong></div><div class="star-item"><span>2 星</span><strong>0</strong></div><div class="star-item"><span>3 星</span><strong>0</strong></div><div class="star-item"><span>4 星</span><strong>0</strong></div><div class="star-item"><span>5 星</span><strong>10</strong></div></div>
+      <div class="panel-foot">4–5 星为好评，1–3 星为差评；不按文本语气改变分组。</div>
+    </section>
+  </div>
+  <section class="panel details-panel" id="review-details">
+    <div class="panel-heading"><h2>评论明细</h2><span class="muted small">脱敏原文 / 中文归纳 / 译文 · 共 10 条</span></div>
+    <div class="filters">
+      <div class="tabs" role="group" aria-label="好差评分组">
+        <button type="button" class="tab" data-group="negative" aria-pressed="true">差评（0）</button>
+        <button type="button" class="tab" data-group="positive" aria-pressed="false">好评（10）</button>
+        <button type="button" class="tab" data-group="issues" aria-pressed="false">高星需关注（0）</button>
+        <button type="button" class="tab" data-group="all" aria-pressed="false">全部（10）</button>
+      </div>
+      <label class="field">主分类<select id="category-filter"><option value="">全部主分类</option><optgroup label="好评"><option value="P_OTHER">好评 · 其他</option><option value="P_FUNC">好评 · 功能</option><option value="P_CONTENT">好评 · 内容</option></optgroup><optgroup label="差评"><option value="N_AD">差评 · 广告相关</option><option value="N_FUNC">差评 · 功能需求</option><option value="N_CONTENT">差评 · 内容需求</option><option value="N_BUG">差评 · Bug</option><option value="N_USAGE">差评 · 用户使用问题</option><option value="N_LOW_PRAISE">差评 · 好评低分</option><option value="N_OTHER">差评 · 其他</option><option value="N_SECURITY">差评 · Google Play扫描自动卸载/病毒问题</option></optgroup></select></label>
+      <label class="field">评分<select id="rating-filter"><option value="">全部星级</option><option value="1">1 星</option><option value="2">2 星</option><option value="3">3 星</option><option value="4">4 星</option><option value="5">5 星</option></select></label>
+      <label class="field">有无文字<select id="content-filter"><option value="all">本次全部（均有内容）</option><option value="text">仅有内容</option><option value="ratingOnly">纯星（本期未采集）</option></select></label>
+      <label class="field">原文展示<select id="original-filter"><option value="all">全部展示状态</option><option value="withheld">仅原文未公开（0）</option><option value="public">仅非隐去原文</option></select></label>
+      <label class="field search-field">搜索原文、中文归纳 / 译文、标签或匿名编号<input id="search-filter" type="search" placeholder="输入关键词，例如广告、主题、R0001" autocomplete="off"></label>
+      <label class="checkbox"><input id="review-filter" type="checkbox">仅待复核（1）</label>
+      <button class="reset" id="reset-filters" type="button">清除筛选</button>
+    </div>
+    <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+    <noscript><p class="error-banner">请启用 JavaScript 查看和筛选明细。上方分类汇总无需 JavaScript；Excel 在第二阶段生成后可下载。</p></noscript>
+    <div id="details-error" class="error-banner" role="alert" hidden></div>
+    <div class="table-scroll"><table class="details-table">
+      <caption class="sr-only">匿名评论、评价更新时间（页面显示）、星级、主分类、脱敏原文与中文归纳 / 译文</caption>
+      <thead><tr><th scope="col">编号 / 日期</th><th scope="col">星级 / 主分类</th><th scope="col">脱敏原文</th><th scope="col">中文归纳 / 译文 / 补充标签</th></tr></thead>
+      <tbody id="detail-rows"></tbody>
+    </table></div>
+    <div class="pagination">
+      <span id="page-status"></span>
+      <div class="page-buttons"><label for="page-size" class="sr-only">每页条数</label><select id="page-size"><option value="25">25 条 / 页</option><option value="50">50 条 / 页</option><option value="100">100 条 / 页</option></select><button type="button" id="previous-page">上一页</button><button type="button" id="next-page">下一页</button></div>
+    </div>
+  </section>
+  <section class="panel">
+    <details class="method" open>
+      <summary>统计说明与数据覆盖</summary>
+      <ul>
+        <li>日期口径：评价更新时间（页面显示）；页面选择 2026-12-07 至 2026-12-13。浏览器观察时区为Asia/Shanghai，不虚构源CSV的UTC首次提交时间。所选7个自然日期均已结束；仅覆盖本次读取的文字/表情评论，不是完整评分总量。</li>
+        <li>来源：用户登录后的Google Play Console评价页面，共 1 页已全部读取，10 条全部有内容，严格分页重复 0 条。相同文本的不同评论逐条保留；不包含未采集的纯星评分，也不是完整评分总量。</li>
+        <li>采集开始 UTC：2026-12-14T10:22:13.301Z；完成 UTC：2026-12-14T10:22:13.462Z。最新已读取显示时间：2026-12-12 05:59；最早已读取显示时间：2026-12-07 16:24。这些是采集时间和页面显示时间，不是源CSV提交时间。所选7个自然日期均已结束；仅覆盖本次读取的文字/表情评论，不是完整评分总量。</li>
+        <li>这是Controlo: OS Glassify Panels的Google Play Console页面评论版，仅覆盖本次读取的10条文字/表情评价，不包含纯星评分，不是完整评分总量。按页面显示的评价更新时间筛选2026-12-07至2026-12-13，浏览器观察时区为Asia/Shanghai。这7个日期均已结束；12/13页面评论读取数为0，不标为不完整日。好评占比分母为10，差评为0；无差评组的组内占比不适用，不补写100%。不是上周CSV首次提交时间口径，不虚构UTC首次提交时间；未采集纯星不等于该周期没有纯星，不做同口径周环比。</li>
+        <li>分类方式：AI按真实original逐条核对语义，非人工标注；标准化只用于核对文本数量，规则为NFKC、大小写折叠和合并空白，不合并任何评论记录。 9 组唯一标准化文本对应 10 条有内容评论；不是人工标注。</li>
+        <li>分类规则：沿用上周全部11类及固定同数顺序，每条只有一个主类，补充标签不重复计数。4–5星留好评，1–3星留差评；低星称赞归好评低分，高星投诉保留高星需关注。R0001–R0010对应本次采集编号1–10，仅为匿名顺序，不是GP reviewId或对应评论链接。</li>
+        <li>有内容定义：10条全部有文字；简短称赞和寄语仍是有内容，不是纯星。9组标准化原文对应10条评论，重复短评按不同评论逐条保留。纯星评分没有采集，不能记为周期纯星总量0。 原文未公开 0 条，仍计入有内容而不是纯星。</li>
+        <li>本次读取好评 10 条、差评 0 条，全部有内容；纯星未采集，明细中的纯星0条不是本周期纯星总量。</li>
+        <li>每条仅一个主类，补充标签不与主类相加。分类按已读取总条数降序，同数保留固定顺序，零条类别不省略；组内占比分母仅为本次读取的好评 10 / 差评 0，均有内容，不含纯星。分母为0的评分组没有本次评论，组内占比不适用。未采集纯星不意味着周期纯星为0，不能与上周CSV做同口径周环比。</li>
+        <li>Bug 主类差评 1–19 条时在分类表逐条列出，不合并重复反馈、不截断文字；每条“查看评论明细”链接只跳转到对应匿名记录。零条不造内容，20 条及以上保留分类要点和整类筛选。</li>
+        <li>中文归纳用于运营阅读，不替代原文；安全反馈仅为用户陈述，未经验证。纯星评分无具体内容诉求，不把它当作文字好评或内容投诉。</li>
+        <li>公开版仅保留匿名编号、日期、评分、语言、公开版本号、脱敏原文、中文归纳 / 译文及分类；不包含原始 CSV、开发者账号、内部应用标识、用户联系方式或后台评论链接。</li>
+        <li>隐私规则：不导出用户名、头像、设备语言、设备信息、版本内部编号、开发者或后台应用标识。本期原文经逐条核对，无需隐去个人联系方式，保留匿名编号、原文和忠实中文归纳。私有源JSON和逐条分类TSV留在会话文件区，只公开本期脱敏看板和Excel，不发布GP后台链接。</li>
+        <li>源语言：仅保留Console检测值，0条页面未显示，不以设备语言代替；检测值可能有误，中文归纳根据真实原文核对。</li>
+      </ul>
+    </details>
+  </section>
+  <footer class="footer">Controlo · 2026-12-07 至 2026-12-13 静态用户评论周报 · 不自动连接 Google Play，不自动更新。<br>同源公开数据 SHA-256：<span style="overflow-wrap:anywhere">272d418c166e484b811d133ac140b8a38608cb819c949fea22bedea28bd16465</span></footer>
+</main>
+<script id="report-data" type="application/json">{"metadata":{"product":"Controlo","startDate":"2026-12-07","endDate":"2026-12-13","timezone":"Asia/Shanghai","dateBasis":"评价更新时间（页面显示）","coverageNote":"这是Controlo: OS Glassify Panels的Google Play Console页面评论版，仅覆盖本次读取的10条文字/表情评价，不包含纯星评分，不是完整评分总量。按页面显示的评价更新时间筛选2026-12-07至2026-12-13，浏览器观察时区为Asia/Shanghai。这7个日期均已结束；12/13页面评论读取数为0，不标为不完整日。好评占比分母为10，差评为0；无差评组的组内占比不适用，不补写100%。不是上周CSV首次提交时间口径，不虚构UTC首次提交时间；未采集纯星不等于该周期没有纯星，不做同口径周环比。","selectedRows":10,"textReviews":10,"positive":10,"negative":0,"positiveText":10,"negativeText":0,"loadedRows":10,"deduplicatedRows":0,"reviewedUniqueTexts":9,"originalWithheldRows":0,"highStarIssueRows":0,"ambiguousRows":1,"adsFeedbackRows":0,"lowStarAdsRows":0,"highStarAdsRows":0,"highStarAdsIssueRows":0,"securityFeedbackRows":0,"explicitPlayScanOrAutoUninstallRows":0,"classificationMethod":"AI按真实original逐条核对语义，非人工标注；标准化只用于核对文本数量，规则为NFKC、大小写折叠和合并空白，不合并任何评论记录。","classificationRule":"沿用上周全部11类及固定同数顺序，每条只有一个主类，补充标签不重复计数。4–5星留好评，1–3星留差评；低星称赞归好评低分，高星投诉保留高星需关注。R0001–R0010对应本次采集编号1–10，仅为匿名顺序，不是GP reviewId或对应评论链接。","privacyRule":"不导出用户名、头像、设备语言、设备信息、版本内部编号、开发者或后台应用标识。本期原文经逐条核对，无需隐去个人联系方式，保留匿名编号、原文和忠实中文归纳。私有源JSON和逐条分类TSV留在会话文件区，只公开本期脱敏看板和Excel，不发布GP后台链接。","textReviewDefinition":"10条全部有文字；简短称赞和寄语仍是有内容，不是纯星。9组标准化原文对应10条评论，重复短评按不同评论逐条保留。纯星评分没有采集，不能记为周期纯星总量0。","translationRule":"中文为基于original的逐条忠实归纳/译文，不照抄Console误译，不杜撰具体故障。括号中的编辑说明及〔〕内的歧义、隐私和核实说明不是用户原话。语言栏仅保留Console源语言检测；0条页面未显示，不以设备语言代替。","securityNote":"本期10条页面评论未提及病毒、Google Play扫描或自动卸载，安全主类和明确Play扫描/自动卸载反馈均为0，仍完整保留安全类名称。这只是本次页面评论范围，不证明应用没有安全问题或已经通过安全验证。不宣称发现病毒、复现漏洞或证实安全因果关系。","averageStars":5.0,"stars":{"1":0,"2":0,"3":0,"4":0,"5":10},"sourceKind":"google_play_console_reviews_page","includesRatingOnly":false,"gpLinksCollected":false,"complete":true,"pageCount":1,"missingSourceLanguageRows":0,"captureStartedAtUTC":"2026-12-14T10:22:13.301Z","captureCompletedAtUTC":"2026-12-14T10:22:13.462Z","latestDisplayedReviewAt":"2026-12-12 05:59","oldestDisplayedReviewAt":"2026-12-07 16:24","partialDayDate":null,"publicSharingAuthorized":true,"publicationScope":"用户已授权公开分享本期Controlo脱敏看板和Excel；未授权GP链接或私有源输入"},"categories":[{"code":"P_FUNC","group":"positive","label":"功能","note":"针对功能、易用性或使用体验的有内容好评。"},{"code":"P_CONTENT","group":"positive","label":"内容","note":"针对主题、素材、外观或内容的有内容好评。"},{"code":"P_OTHER","group":"positive","label":"其他","note":"本期含笼统评价、表情和信息不足的文字；纯星未采集，不据此推断具体诉求。"},{"code":"N_AD","group":"negative","label":"广告相关","note":"用户反馈广告体验；补充标签不重复计入主类。"},{"code":"N_FUNC","group":"negative","label":"功能需求","note":"用户提出功能、机制或使用引导方面的需求。"},{"code":"N_CONTENT","group":"negative","label":"内容需求","note":"用户提出素材、题材或内容方面的需求。"},{"code":"N_BUG","group":"negative","label":"Bug","note":"用户陈述的异常或故障，不等同于已复现的缺陷。"},{"code":"N_USAGE","group":"negative","label":"用户使用问题","note":"用户操作、理解、设置或使用方面的问题。"},{"code":"N_LOW_PRAISE","group":"negative","label":"好评低分","note":"低星但文字正向的评论；仍按 1–3 星计入差评组。"},{"code":"N_OTHER","group":"negative","label":"其他","note":"本期含笼统评价、表情和信息不足的文字；纯星未采集，不据此推断具体诉求。"},{"code":"N_SECURITY","group":"negative","label":"Google Play扫描自动卸载/病毒问题","note":"仅为用户安全相关反馈，不据此认定存在病毒或已证实因果关系。"}],"reviews":[{"id":"R0001","date":"2026-12-12","stars":5,"language":"阿拉伯语","version":"1.1.8.1203","group":"positive","hasText":true,"text":"إلى الافضل","category":"P_OTHER","summaryZh":"向着更好。〔简短寄语，未明确具体评价细节，语义待复核〕","secondary":[],"needsReview":true,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-12 05:59"},{"id":"R0002","date":"2026-12-12","stars":5,"language":"阿拉伯语","version":"1.1.8.1203","group":"positive","hasText":true,"text":"تطبيق مميز جدن","category":"P_OTHER","summaryZh":"这款应用非常出色。","secondary":[],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-12 03:41"},{"id":"R0003","date":"2026-12-12","stars":5,"language":"英语","version":"1.1.8.1203","group":"positive","hasText":true,"text":"this is Aa best app","category":"P_OTHER","summaryZh":"这是最好的应用。","secondary":[],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-12 01:26"},{"id":"R0004","date":"2026-12-11","stars":5,"language":"英语","version":"1.1.8.1203","group":"positive","hasText":true,"text":"Best ever app","category":"P_OTHER","summaryZh":"有史以来最好的应用。","secondary":[],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-11 20:07"},{"id":"R0005","date":"2026-12-11","stars":5,"language":"葡萄牙语","version":"1.1.8.1203","group":"positive","hasText":true,"text":"Gostei muito 🤙🤙","category":"P_OTHER","summaryZh":"很喜欢🤙🤙。","secondary":[],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-11 15:08"},{"id":"R0006","date":"2026-12-11","stars":5,"language":"英语","version":"","group":"positive","hasText":true,"text":"very good","category":"P_OTHER","summaryZh":"非常好。","secondary":[],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-11 12:53"},{"id":"R0007","date":"2026-12-10","stars":5,"language":"葡萄牙语","version":"1.1.8.1203","group":"positive","hasText":true,"text":"good, Controlo:Os Glassify Panel","category":"P_OTHER","summaryZh":"不错，Controlo:Os Glassify Panel。〔应用名称保留；Console显示源语言为葡萄牙语，但原文为英语短评〕","secondary":["源语言检测疑似不准"],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-10 19:48"},{"id":"R0008","date":"2026-12-09","stars":5,"language":"印度尼西亚语","version":"1.1.7.1126","group":"positive","hasText":true,"text":"Bagus Bangat","category":"P_OTHER","summaryZh":"非常好。","secondary":[],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-09 22:09"},{"id":"R0009","date":"2026-12-08","stars":5,"language":"阿拉伯语","version":"1.1.7.1126","group":"positive","hasText":true,"text":"تطبيق رائع جدا","category":"P_OTHER","summaryZh":"非常棒的应用。","secondary":[],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-08 19:16"},{"id":"R0010","date":"2026-12-07","stars":5,"language":"英语","version":"1.1.8.1203","group":"positive","hasText":true,"text":"very good","category":"P_OTHER","summaryZh":"非常好。","secondary":[],"needsReview":false,"highStarIssue":false,"originalWithheld":false,"displayedUpdatedAt":"2026-12-07 16:24"}],"statistics":{"groups":{"positive":{"total":10,"text":10,"ratingOnly":0},"negative":{"total":0,"text":0,"ratingOnly":0}},"categories":[{"code":"P_OTHER","group":"positive","label":"其他","note":"本期含笼统评价、表情和信息不足的文字；纯星未采集，不据此推断具体诉求。","total":10,"text":10,"ratingOnly":0,"textShare":1.0,"groupShare":1.0,"summaryPoints":["10条均为整体称赞或简短寄语，如“非常好”“最好的应用”“很喜欢”，未指明具体功能或内容。","1条“向着更好”语义待复核；相同短评逐条保留。另1条源语言检测疑似不准，按原文归纳。"]},{"code":"P_FUNC","group":"positive","label":"功能","note":"针对功能、易用性或使用体验的有内容好评。","total":0,"text":0,"ratingOnly":0,"textShare":0.0,"groupShare":0.0,"summaryPoints":["本期页面评论未出现明确的功能体验或需求反馈，保留零条分类。"]},{"code":"P_CONTENT","group":"positive","label":"内容","note":"针对主题、素材、外观或内容的有内容好评。","total":0,"text":0,"ratingOnly":0,"textShare":0.0,"groupShare":0.0,"summaryPoints":["本期页面评论未出现明确的外观、主题或素材反馈，保留零条分类。"]},{"code":"N_AD","group":"negative","label":"广告相关","note":"用户反馈广告体验；补充标签不重复计入主类。","total":0,"text":0,"ratingOnly":0,"textShare":null,"groupShare":null,"summaryPoints":["本次未读取到此类1–3星文字/表情评论，保留零条分类。"]},{"code":"N_FUNC","group":"negative","label":"功能需求","note":"用户提出功能、机制或使用引导方面的需求。","total":0,"text":0,"ratingOnly":0,"textShare":null,"groupShare":null,"summaryPoints":["本次未读取到此类1–3星文字/表情评论，保留零条分类。"]},{"code":"N_CONTENT","group":"negative","label":"内容需求","note":"用户提出素材、题材或内容方面的需求。","total":0,"text":0,"ratingOnly":0,"textShare":null,"groupShare":null,"summaryPoints":["本次未读取到此类1–3星文字/表情评论，保留零条分类。"]},{"code":"N_BUG","group":"negative","label":"Bug","note":"用户陈述的异常或故障，不等同于已复现的缺陷。","total":0,"text":0,"ratingOnly":0,"textShare":null,"groupShare":null,"summaryPoints":["本期没有Bug主类差评，保留零条分类，不补造故障。"]},{"code":"N_USAGE","group":"negative","label":"用户使用问题","note":"用户操作、理解、设置或使用方面的问题。","total":0,"text":0,"ratingOnly":0,"textShare":null,"groupShare":null,"summaryPoints":["本次未读取到此类1–3星文字/表情评论，保留零条分类。"]},{"code":"N_LOW_PRAISE","group":"negative","label":"好评低分","note":"低星但文字正向的评论；仍按 1–3 星计入差评组。","total":0,"text":0,"ratingOnly":0,"textShare":null,"groupShare":null,"summaryPoints":["本次未读取到此类1–3星文字/表情评论，保留零条分类。"]},{"code":"N_OTHER","group":"negative","label":"其他","note":"本期含笼统评价、表情和信息不足的文字；纯星未采集，不据此推断具体诉求。","total":0,"text":0,"ratingOnly":0,"textShare":null,"groupShare":null,"summaryPoints":["本次未读取到此类1–3星文字/表情评论，保留零条分类。"]},{"code":"N_SECURITY","group":"negative","label":"Google Play扫描自动卸载/病毒问题","note":"仅为用户安全相关反馈，不据此认定存在病毒或已证实因果关系。","total":0,"text":0,"ratingOnly":0,"textShare":null,"groupShare":null,"summaryPoints":["本期未读取到安全类差评，不代表应用安全已验证。"]}],"daily":[{"date":"2026-12-07","total":1,"positive":1,"negative":0},{"date":"2026-12-08","total":1,"positive":1,"negative":0},{"date":"2026-12-09","total":1,"positive":1,"negative":0},{"date":"2026-12-10","total":1,"positive":1,"negative":0},{"date":"2026-12-11","total":3,"positive":3,"negative":0},{"date":"2026-12-12","total":3,"positive":3,"negative":0},{"date":"2026-12-13","total":0,"positive":0,"negative":0}],"total":10,"text":10,"ratingOnly":0,"average":5.0,"needsReview":1,"highStarIssue":0,"originalWithheld":0,"secondary":{"源语言检测疑似不准":1},"dataSha256":"272d418c166e484b811d133ac140b8a38608cb819c949fea22bedea28bd16465"}}</script>
+<script>
+"use strict";
+window.addEventListener("error", event => {
+  const banner = document.getElementById("details-error");
+  banner.hidden = false;
+  banner.textContent = "明细交互发生错误，请重新加载页面。";
+  console.error("评论明细交互失败", event.error);
+});
+(() => {
+  const report = JSON.parse(document.getElementById("report-data").textContent);
+  const consolePage = report.metadata.sourceKind === "google_play_console_reviews_page";
+  const translated = report.metadata.reviewTextMode === "translation";
+  const reviewText = review => translated ? review.translationZh : review.summaryZh;
+  const categoryMap = new Map(report.statistics.categories.map(category => [category.code, category]));
+  const rows = report.reviews.map(review => ({
+    ...review,
+    searchText: [review.id, review.text, reviewText(review), review.language, review.version,
+      categoryMap.get(review.category).label, ...review.secondary].join(" ").toLocaleLowerCase()
+  }));
+  const category = document.getElementById("category-filter");
+  const rating = document.getElementById("rating-filter");
+  const content = document.getElementById("content-filter");
+  const originalFilter = document.getElementById("original-filter");
+  const search = document.getElementById("search-filter");
+  const reviewOnly = document.getElementById("review-filter");
+  const pageSize = document.getElementById("page-size");
+  const tbody = document.getElementById("detail-rows");
+  const previous = document.getElementById("previous-page");
+  const next = document.getElementById("next-page");
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+  const format = new Intl.NumberFormat("zh-CN");
+  let group = report.statistics.groups.negative.total ? "negative" : "positive";
+  let page = 0;
+  let linkedReviewId = null;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function detailRow(review) {
+    const row = element("tr");
+    row.dataset.reviewId = review.id;
+    row.id = `review-${review.id}`;
+    row.tabIndex = -1;
+    const identity = element("td");
+    identity.dataset.label = "编号 / 日期";
+    identity.append(element("strong", review.id), element("span", review.displayedUpdatedAt || review.date, "review-meta"),
+      element("span", `${review.language || (consolePage ? "页面未显示" : "语言未提供")} · ${review.version || "版本未提供"}`, "review-meta"));
+    const classification = element("td");
+    classification.dataset.label = "星级 / 主分类";
+    classification.append(element("div", `${review.stars} 星 · ${review.group === "positive" ? "好评" : "差评"}`, "stars"),
+      element("div", categoryMap.get(review.category).label),
+      element("span", review.hasText ? (consolePage ? "页面有内容" : "源文件有内容") : "纯星评分", "tag"));
+    if (review.needsReview) classification.append(element("span", "待复核", "flag"));
+    if (review.highStarIssue) classification.append(element("span", "高星需关注", "flag"));
+    const original = element("td");
+    original.dataset.label = "脱敏原文";
+    original.append(element("div", review.hasText ? review.text : "无文字，仅星级评分。", review.hasText ? "raw" : "empty-text"));
+    if (review.originalWithheld) original.append(element("span", "原文未公开；计数仍为有内容。", "flag"));
+    if (report.metadata.gpLinksPublished) {
+      if (review.gpLink) {
+        const link = element("a", "查看 GP 对应评论（需权限）", "gp-link");
+        link.href = review.gpLink;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.referrerPolicy = "no-referrer";
+        link.setAttribute("aria-label", `在 GP 后台查看 ${review.id} 对应评论（需权限）`);
+        original.append(link);
+      } else {
+        original.append(element("span", "源文件未提供 GP 评论链接（纯星评分）", "gp-link-status"));
+      }
+    }
+    const summary = element("td");
+    summary.dataset.label = consolePage ? "中文归纳 / 译文 / 补充标签" : (translated ? "原话中文翻译 / 补充标签" : "中文归纳 / 补充标签");
+    summary.append(element("div", review.hasText || !translated ? reviewText(review) : "纯星评分，无文字可翻译。", "raw"));
+    review.secondary.forEach(tag => summary.append(element("span", tag, "tag")));
+    row.append(identity, classification, original, summary);
+    return row;
+  }
+
+  function render() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const filtered = rows.filter(review =>
+      (group === "all" || review.group === group || (group === "issues" && review.highStarIssue)) &&
+      (!category.value || review.category === category.value) &&
+      (!rating.value || review.stars === Number(rating.value)) &&
+      (content.value === "all" || review.hasText === (content.value === "text")) &&
+      (originalFilter.value === "all" || review.originalWithheld === (originalFilter.value === "withheld")) &&
+      (!reviewOnly.checked || review.needsReview) &&
+      (!linkedReviewId || review.id === linkedReviewId) &&
+      (!query || review.searchText.includes(query))
+    );
+    const size = Number(pageSize.value);
+    const pages = Math.ceil(filtered.length / size);
+    page = Math.max(0, Math.min(page, Math.max(0, pages - 1)));
+    const fragment = document.createDocumentFragment();
+    filtered.slice(page * size, (page + 1) * size).forEach(review => fragment.append(detailRow(review)));
+    if (!filtered.length) {
+      const row = element("tr");
+      const message = linkedReviewId ?
+        "链接对应的评论不在本周数据中。请清除筛选后重试。" :
+        "没有符合当前筛选条件的评论。请清除筛选后重试。";
+      const cell = element("td", message, "muted");
+      cell.colSpan = 4;
+      row.append(cell);
+      fragment.append(row);
+    }
+    tbody.replaceChildren(fragment);
+    const textCount = filtered.filter(review => review.hasText).length;
+    document.getElementById("result-count").textContent =
+      `匹配 ${format.format(filtered.length)} 条 · 有内容 ${format.format(textCount)} 条 · ` +
+      (consolePage ? "纯星未采集" : `纯星 ${format.format(filtered.length - textCount)} 条`);
+    document.getElementById("page-status").textContent = filtered.length ?
+      `第 ${page + 1} / ${pages} 页 · 显示 ${page * size + 1}–${Math.min((page + 1) * size, filtered.length)} 条` :
+      "0 条结果";
+    tabs.forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.group === group)));
+    previous.disabled = page === 0;
+    next.disabled = pages === 0 || page + 1 >= pages;
+  }
+
+  function reset() {
+    category.value = "";
+    rating.value = "";
+    content.value = "all";
+    originalFilter.value = "all";
+    search.value = "";
+    reviewOnly.checked = false;
+    linkedReviewId = null;
+    page = 0;
+  }
+
+  function showLinkedReview() {
+    const match = /^#review-(R\d{4})$/.exec(window.location.hash);
+    if (!match) return;
+    const review = rows.find(row => row.id === match[1]);
+    reset();
+    linkedReviewId = match[1];
+    search.value = linkedReviewId;
+    group = review ? review.group : "all";
+    if (review) {
+      category.value = review.category;
+      content.value = review.hasText ? "text" : "ratingOnly";
+    }
+    render();
+    const target = document.getElementById(`review-${linkedReviewId}`);
+    if (target) target.focus({preventScroll: true});
+    (target || document.getElementById("review-details")).scrollIntoView({behavior: "smooth", block: "center"});
+  }
+
+  document.querySelectorAll(".review-detail-link").forEach(link => link.addEventListener("click", event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (window.location.hash === link.hash) showLinkedReview();
+    else window.location.hash = link.hash;
+  }));
+  window.addEventListener("hashchange", showLinkedReview);
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    group = tab.dataset.group;
+    reset();
+    render();
+  }));
+  document.querySelectorAll(".category-button").forEach(button => button.addEventListener("click", () => {
+    group = button.dataset.group;
+    reset();
+    category.value = button.dataset.category;
+    if (button.dataset.content === "text") content.value = "text";
+    render();
+    document.getElementById("review-details").scrollIntoView({behavior: "smooth", block: "start"});
+  }));
+  category.addEventListener("change", () => {
+    linkedReviewId = null;
+    if (category.value) group = categoryMap.get(category.value).group;
+    rating.value = "";
+    page = 0;
+    render();
+  });
+  [rating, content, originalFilter, reviewOnly, pageSize].forEach(input => input.addEventListener("change", () => { linkedReviewId = null; page = 0; render(); }));
+  search.addEventListener("input", () => { linkedReviewId = null; page = 0; render(); });
+  document.getElementById("reset-filters").addEventListener("click", () => { reset(); render(); });
+  previous.addEventListener("click", () => { page -= 1; render(); });
+  next.addEventListener("click", () => { page += 1; render(); });
+  render();
+  showLinkedReview();
+})();
+</script>
+</body>
+</html>
